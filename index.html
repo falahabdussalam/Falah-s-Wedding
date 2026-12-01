@@ -661,7 +661,7 @@
               </p>
             </div>
 
-            <form id="rsvp-form" class="rsvp-form" novalidate>
+            <form id="rsvp-form" class="rsvp-form" autocomplete="off" novalidate>
               <fieldset class="rsvp-fieldset">
                 <legend class="field-label">Will you join us?</legend>
                 <div class="radio-grid">
@@ -717,7 +717,7 @@
                     type="text"
                     class="text-input"
                     required
-                    autocomplete="name"
+                    autocomplete="off"
                     placeholder="e.g., Muhammed Shameer &amp; Family"
                     data-desktop-placeholder="e.g., Muhammed Shameer &amp; Family"
                     data-mobile-placeholder="Your name &amp; family"
@@ -737,7 +737,7 @@
                       type="tel"
                       class="text-input text-input--with-icon"
                       required
-                      autocomplete="tel"
+                      autocomplete="off"
                       placeholder="+91 98765 43210"
                     />
                   </span>
@@ -819,17 +819,9 @@
               </h3>
               <p id="confirmation-summary" class="confirmation-summary"></p>
               <blockquote id="confirmation-wishes" class="confirmation-quote" hidden></blockquote>
-              <div class="confirmation-actions">
-                <button type="button" id="download-ics-btn" class="btn-secondary">
-                  <span class="material-symbols-outlined btn-icon-brass" aria-hidden="true"
-                    >calendar_add_on</span
-                  >
-                  <span>Add to Calendar</span>
-                </button>
-                <button type="button" id="edit-rsvp-btn" class="btn-primary">
-                  Edit Response
-                </button>
-              </div>
+              <p id="confirmation-refresh-note" class="confirmation-summary">
+                Your wishes have been sent. Refreshing page...
+              </p>
             </div>
           </div>
         </section>

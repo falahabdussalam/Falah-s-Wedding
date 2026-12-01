@@ -1,5 +1,6 @@
 (() => {
   const STORAGE_KEY = 'wedding_rsvp_falah_suhaila_v1';
+  const SUBMIT_RELOAD_FLAG = 'wedding_rsvp_just_submitted_v1';
 
   const GOOGLE_FORM_URL = 'https://forms.gle/Rctg5Eo74YHm34Cy8';
   const GOOGLE_FORM_ACTION =
@@ -35,6 +36,7 @@
   const state = {
     activeVenue: 'jamaath',
     lastRsvp: null,
+    refreshTimer: null,
   };
 
   const venueButtons = document.querySelectorAll('[data-venue]');
@@ -167,8 +169,6 @@
   const confirmationTitle = document.getElementById('confirmation-title');
   const confirmationSummary = document.getElementById('confirmation-summary');
   const confirmationWishes = document.getElementById('confirmation-wishes');
-  const editRsvpBtn = document.getElementById('edit-rsvp-btn');
-  const downloadIcsBtn = document.getElementById('download-ics-btn');
   const submitBtn = document.getElementById('rsvp-submit-btn');
   const submitErrorBox = document.getElementById('rsvp-submit-error');
 
@@ -302,6 +302,111 @@
     submitErrorBox.innerHTML = '';
   }
 
+  function clearSavedRsvpStorage() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+
+  function clearFieldValidation() {
+    if (guestNameInput) guestNameInput.classList.remove('has-error');
+    if (guestNameError) guestNameError.textContent = '';
+    if (guestPhoneInput) guestPhoneInput.classList.remove('has-error');
+    if (guestPhoneError) guestPhoneError.textContent = '';
+    clearSubmitError();
+  }
+
+  function resetFormFields() {
+    if (rsvpForm) {
+      rsvpForm.reset();
+    }
+
+    const acceptRadio = document.getElementById('attendance-accept');
+    const declineRadio = document.getElementById('attendance-decline');
+    if (acceptRadio) acceptRadio.checked = true;
+    if (declineRadio) declineRadio.checked = false;
+
+    if (guestNameInput) guestNameInput.value = '';
+    if (guestPhoneInput) guestPhoneInput.value = '';
+    if (guestCountSelect) guestCountSelect.value = '2';
+    if (eventsSelect) eventsSelect.value = 'Both Nikah & Reception';
+    if (wishesTextarea) wishesTextarea.value = '';
+
+    clearFieldValidation();
+    updateAttendanceUI();
+  }
+
+  function resetPageToFreshState() {
+    if (state.refreshTimer) {
+      window.clearTimeout(state.refreshTimer);
+      state.refreshTimer = null;
+    }
+
+    state.lastRsvp = null;
+    clearSavedRsvpStorage();
+    resetFormFields();
+
+    if (rsvpForm) rsvpForm.hidden = false;
+    if (confirmationBox) confirmationBox.hidden = true;
+    if (confirmationTitle) confirmationTitle.textContent = 'Thank you for your RSVP';
+    if (confirmationSummary) confirmationSummary.textContent = '';
+    if (confirmationWishes) {
+      confirmationWishes.textContent = '';
+      confirmationWishes.hidden = true;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Confirm & Send Wishes';
+    }
+
+    setVenue('jamaath');
+  }
+
+  function stripUrlHash() {
+    if (!window.location.hash) return;
+    try {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch {
+      // Ignore history replaceState errors on restricted origins
+    }
+  }
+
+  function isReloadNavigation() {
+    try {
+      const [navEntry] = performance.getEntriesByType('navigation');
+      if (navEntry && navEntry.type === 'reload') return true;
+    } catch {
+      // Fallback if Navigation Timing Level 2 is unavailable
+    }
+    return Boolean(window.performance && window.performance.navigation?.type === 1);
+  }
+
+  function ensureFreshTopScroll() {
+    let justSubmitted = false;
+    try {
+      justSubmitted = sessionStorage.getItem(SUBMIT_RELOAD_FLAG) === '1';
+      if (justSubmitted) {
+        sessionStorage.removeItem(SUBMIT_RELOAD_FLAG);
+      }
+    } catch {
+      // Ignore sessionStorage errors
+    }
+
+    if (!justSubmitted && !isReloadNavigation()) {
+      return;
+    }
+
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    stripUrlHash();
+    window.scrollTo(0, 0);
+    window.requestAnimationFrame(() => window.scrollTo(0, 0));
+  }
+
   function showConfirmation(data) {
     if (!rsvpForm || !confirmationBox) return;
     state.lastRsvp = data;
@@ -332,16 +437,6 @@
         confirmationWishes.hidden = true;
       }
     }
-
-    if (downloadIcsBtn) {
-      downloadIcsBtn.hidden = data.attendance !== 'accept';
-    }
-  }
-
-  function showForm() {
-    if (!rsvpForm || !confirmationBox) return;
-    confirmationBox.hidden = true;
-    rsvpForm.hidden = false;
   }
 
   if (rsvpForm) {
@@ -406,15 +501,27 @@
 
       try {
         await submitToGoogleForm(payload);
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch {
-          // Ignore storage quota or private browsing errors
-        }
+        clearSavedRsvpStorage();
         showConfirmation(payload);
+        resetFormFields();
+
+        try {
+          sessionStorage.setItem(SUBMIT_RELOAD_FLAG, '1');
+        } catch {
+          // Ignore sessionStorage errors
+        }
+
+        state.refreshTimer = window.setTimeout(() => {
+          state.refreshTimer = null;
+          if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+          }
+          stripUrlHash();
+          window.scrollTo(0, 0);
+          window.location.reload();
+        }, 1200);
       } catch {
         showSubmitError();
-      } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Confirm & Send Wishes';
@@ -423,79 +530,25 @@
     });
   }
 
-  if (editRsvpBtn) {
-    editRsvpBtn.addEventListener('click', () => {
-      showForm();
-      if (guestNameInput) {
-        guestNameInput.focus();
-      }
-    });
+  function initFreshPage() {
+    resetPageToFreshState();
+    syncMapScale();
+    syncResponsivePlaceholders();
+    ensureFreshTopScroll();
   }
 
-  if (downloadIcsBtn) {
-    downloadIcsBtn.addEventListener('click', () => {
-      const icsContent = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Falah and Suhaila Wedding//EN',
-        'BEGIN:VEVENT',
-        'UID:falah-suhaila-nikah-20270118@kondangeri',
-        'DTSTAMP:20261201T000000Z',
-        'DTSTART:20270118T060000Z',
-        'DTEND:20270118T103000Z',
-        'SUMMARY:Nikah & Reception — Falah Abdussalam Nurani & Fathima Suhaila',
-        'LOCATION:Sunni Muslim Jama-ath & Shadimahal, Kondangeri, Kodagu, Karnataka',
-        'DESCRIPTION:11:30 AM Nikah at Sunni Muslim Jama-ath, Kondangeri\\n1:00 PM Wedding Reception at Shadimahal, Kondangeri.',
-        'END:VEVENT',
-        'END:VCALENDAR',
-      ].join('\r\n');
-
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'falah-suhaila-wedding-2027.ics';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    });
-  }
-
-  function restoreSavedRsvp() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (!saved || !saved.fullName) return;
-
-      const radio = document.querySelector(
-        `input[name="attendance"][value="${saved.attendance}"]`
-      );
-      if (radio) radio.checked = true;
-      if (guestNameInput) guestNameInput.value = saved.fullName;
-      if (guestPhoneInput && saved.phone) guestPhoneInput.value = saved.phone;
-      if (guestCountSelect && saved.guestCountValue) {
-        guestCountSelect.value = saved.guestCountValue;
-      }
-      if (eventsSelect && saved.eventsAttending) {
-        eventsSelect.value = saved.eventsAttending;
-      }
-      if (wishesTextarea && saved.wishes) wishesTextarea.value = saved.wishes;
-      updateAttendanceUI();
-      showConfirmation({
-        ...saved,
-        guestCountLabel: saved.guestCountLabel || saved.guestCount || '2 Guests',
-      });
-    } catch {
-      // Ignore malformed storage data
+  window.addEventListener('pageshow', (event) => {
+    initFreshPage();
+    if (event.persisted) {
+      stripUrlHash();
+      window.scrollTo(0, 0);
     }
-  }
+  });
 
-  // Initialize
-  setVenue('jamaath');
-  updateAttendanceUI();
-  syncMapScale();
-  syncResponsivePlaceholders();
-  restoreSavedRsvp();
+  window.addEventListener('pagehide', () => {
+    resetFormFields();
+  });
+
+  // Initialize fresh page state
+  initFreshPage();
 })();
