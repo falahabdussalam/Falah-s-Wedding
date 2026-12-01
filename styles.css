@@ -209,11 +209,15 @@ textarea {
 
 /* Hero Cover */
 .hero-section {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   padding: 64px 32px 0;
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   max-width: 960px;
   margin: 0 auto;
   min-height: 676px;
@@ -282,6 +286,12 @@ textarea {
   color: var(--forest);
 }
 
+.ampersand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .ampersand {
   font-family: var(--font-serif);
   font-weight: 500;
@@ -289,6 +299,22 @@ textarea {
   font-size: 26px;
   line-height: 32px;
   color: var(--bronze-text);
+}
+
+.ampersand-branch {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ampersand-branch--left {
+  display: none;
+  width: 48px;
+  height: 12px;
+}
+
+.ampersand-branch--right {
+  width: 84px;
+  height: 16px;
 }
 
 .hero-description {
@@ -427,11 +453,56 @@ textarea {
 }
 
 .arch-figure {
+  position: relative;
   background-color: var(--bg-sand);
   border: 1px solid var(--border-sage);
   border-radius: 9999px 9999px 12px 12px;
   display: flex;
   flex-direction: column;
+}
+
+.arch-crest {
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 176px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.arch-seal-badge {
+  position: absolute;
+  right: -22px;
+  bottom: 52px;
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-sage);
+  box-shadow: 0 8px 20px rgba(1, 45, 29, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.arch-seal-wreath {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  transform-origin: center;
+  animation: sealOrbit 34s linear infinite;
+}
+
+.arch-seal-rings {
+  width: 34px;
+  height: 34px;
+  transform-origin: center;
+  animation: ringsBreathe 4.2s ease-in-out infinite;
 }
 
 .arch-figure--desktop {
@@ -1539,6 +1610,54 @@ textarea {
     padding: 8px;
   }
 
+  .arch-crest {
+    width: 122px;
+    height: 28px;
+    top: -15px;
+  }
+
+  .arch-seal-badge {
+    width: 48px;
+    height: 48px;
+    right: -12px;
+    bottom: 10px;
+  }
+
+  .arch-seal-rings {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-illus--floral-tl {
+    width: 98px;
+    top: 4px;
+    left: -14px;
+    opacity: 0.46;
+  }
+
+  .hero-illus--celestial {
+    width: 86px;
+    top: 2px;
+    right: 2px;
+    opacity: 0.62;
+  }
+
+  .hero-illus--rings-bl {
+    width: 74px;
+    bottom: auto;
+    top: 168px;
+    left: -6px;
+    opacity: 0.45;
+  }
+
+  .hero-illus--floral-br {
+    width: 96px;
+    bottom: auto;
+    top: 224px;
+    right: -12px;
+    opacity: 0.46;
+  }
+
   .names-divider-block {
     padding: 24px 0;
     gap: 4px;
@@ -1553,9 +1672,24 @@ textarea {
     letter-spacing: -0.02em;
   }
 
+  .ampersand-row {
+    gap: 10px;
+  }
+
   .ampersand {
     font-size: 20px;
     line-height: 26px;
+  }
+
+  .ampersand-branch--left {
+    display: block;
+    width: 44px;
+    height: 12px;
+  }
+
+  .ampersand-branch--right {
+    width: 52px;
+    height: 12px;
   }
 
   .hero-description {
@@ -1906,5 +2040,565 @@ textarea {
     align-items: center;
     text-align: center;
     gap: 4px;
+  }
+}
+
+/* Continuous Homepage Wedding Illustrations */
+.hero-illustrations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-illus {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-illus--floral-tl {
+  top: 10px;
+  left: max(-14px, calc(50% - 680px));
+  width: 196px;
+  height: auto;
+  opacity: 0.86;
+}
+
+.hero-illus--celestial {
+  top: 6px;
+  right: max(10px, calc(50% - 655px));
+  width: 152px;
+  height: auto;
+  opacity: 0.92;
+}
+
+.hero-illus--rings-bl {
+  bottom: 22px;
+  left: max(8px, calc(50% - 645px));
+  width: 146px;
+  height: auto;
+  opacity: 0.88;
+}
+
+.hero-illus--floral-br {
+  bottom: -4px;
+  right: max(-16px, calc(50% - 690px));
+  width: 178px;
+  height: auto;
+  opacity: 0.84;
+}
+
+@media (max-width: 1279px) and (min-width: 768px) {
+  .hero-illus--floral-tl,
+  .hero-illus--rings-bl,
+  .hero-illus--floral-br {
+    opacity: 0.42;
+  }
+
+  .hero-illus--celestial {
+    width: 122px;
+    opacity: 0.68;
+  }
+}
+
+.svg-branch-sway {
+  transform-box: fill-box;
+  transform-origin: 0% 15%;
+  animation: branchSway 8.5s ease-in-out infinite alternate;
+}
+
+.svg-branch-sway-reverse {
+  transform-box: fill-box;
+  transform-origin: 100% 90%;
+  animation: branchSwayReverse 9.2s ease-in-out infinite alternate;
+}
+
+.svg-leaf-sway-a {
+  transform-box: fill-box;
+  transform-origin: 35% 50%;
+  animation: leafFlutterA 5.4s ease-in-out infinite alternate;
+}
+
+.svg-leaf-sway-b {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: leafFlutterB 6.1s ease-in-out infinite alternate;
+}
+
+.svg-blossom-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blossomPulse 4.8s ease-in-out infinite;
+}
+
+.svg-blossom-pulse--delayed {
+  animation-delay: -2.2s;
+}
+
+.svg-moon-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: moonFloat 7s ease-in-out infinite;
+}
+
+.svg-lantern-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: lanternSwing 7.2s ease-in-out infinite;
+}
+
+.svg-lantern-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lanternGlow 3.4s ease-in-out infinite;
+}
+
+.svg-flame-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flameFlicker 2.1s ease-in-out infinite;
+}
+
+.svg-rings-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringsFloat 6.4s ease-in-out infinite;
+}
+
+.svg-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starTwinkle 4.2s ease-in-out infinite;
+}
+
+.svg-star--1 {
+  animation-duration: 3.8s;
+  animation-delay: -0.6s;
+}
+
+.svg-star--2 {
+  animation-duration: 4.6s;
+  animation-delay: -2.1s;
+}
+
+.svg-star--3 {
+  animation-duration: 5.2s;
+  animation-delay: -3.4s;
+}
+
+.svg-star--ring {
+  animation-duration: 3.4s;
+  animation-delay: -1.1s;
+}
+
+.svg-star--inline {
+  animation-duration: 3.9s;
+  animation-delay: -1.6s;
+}
+
+.svg-crest-wing--left {
+  transform-box: fill-box;
+  transform-origin: 100% 35%;
+  animation: crestWingLeft 5.8s ease-in-out infinite;
+}
+
+.svg-crest-wing--right {
+  transform-box: fill-box;
+  transform-origin: 0% 35%;
+  animation: crestWingRight 5.8s ease-in-out infinite;
+}
+
+.svg-crest-emblem {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blossomPulse 4.6s ease-in-out infinite;
+}
+
+/* Drifting Petals & Gold Motes */
+.hero-petals-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.petal-mote {
+  position: absolute;
+  display: block;
+  width: 14px;
+  height: 14px;
+  will-change: transform, opacity;
+}
+
+.petal-mote svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.petal-mote--1 {
+  left: 11%;
+  top: 18%;
+  width: 15px;
+  height: 15px;
+  animation: petalDriftA 12s ease-in-out infinite;
+  animation-delay: -2.5s;
+}
+
+.petal-mote--2 {
+  left: 43%;
+  top: 14%;
+  width: 11px;
+  height: 11px;
+  animation: petalDriftB 10.5s ease-in-out infinite;
+  animation-delay: -5.2s;
+}
+
+.petal-mote--3 {
+  right: 12%;
+  top: 24%;
+  width: 14px;
+  height: 14px;
+  animation: petalDriftC 13.5s ease-in-out infinite;
+  animation-delay: -7.8s;
+}
+
+.petal-mote--4 {
+  left: 29%;
+  top: 76%;
+  width: 9px;
+  height: 9px;
+  animation: petalDriftB 11.5s ease-in-out infinite;
+  animation-delay: -3.6s;
+}
+
+.petal-mote--5 {
+  right: 36%;
+  top: 72%;
+  width: 13px;
+  height: 13px;
+  animation: petalDriftA 14s ease-in-out infinite;
+  animation-delay: -9.1s;
+}
+
+.petal-mote--6 {
+  right: 7%;
+  top: 62%;
+  width: 11px;
+  height: 11px;
+  animation: petalDriftC 10s ease-in-out infinite;
+  animation-delay: -1.4s;
+}
+
+.petal-mote--7 {
+  left: 6%;
+  top: 52%;
+  width: 13px;
+  height: 13px;
+  animation: petalDriftA 13s ease-in-out infinite;
+  animation-delay: -6.4s;
+}
+
+@keyframes branchSway {
+  0% {
+    transform: rotate(-1.6deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate(2.1deg) translate3d(3px, 2px, 0);
+  }
+}
+
+@keyframes branchSwayReverse {
+  0% {
+    transform: rotate(1.7deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate(-2.1deg) translate3d(-3px, -2px, 0);
+  }
+}
+
+@keyframes leafFlutterA {
+  0% {
+    transform: rotate(-2deg) scale(1);
+  }
+  100% {
+    transform: rotate(2.4deg) scale(1.02);
+  }
+}
+
+@keyframes leafFlutterB {
+  0% {
+    transform: rotate(2.2deg) scale(1);
+  }
+  100% {
+    transform: rotate(-2.2deg) scale(1.03);
+  }
+}
+
+@keyframes blossomPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.075);
+  }
+}
+
+@keyframes moonFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes lanternSwing {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes lanternGlow {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.22;
+    transform: scale(1.09);
+  }
+}
+
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.9;
+  }
+  40% {
+    transform: scaleX(0.92) scaleY(1.1);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1.06) scaleY(0.95);
+    opacity: 0.84;
+  }
+}
+
+@keyframes ringsFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.84) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14) rotate(12deg);
+  }
+}
+
+@keyframes sealOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringsBreathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes crestWingLeft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-3.5deg);
+  }
+}
+
+@keyframes crestWingRight {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes petalDriftA {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate3d(-10px, 14px, 0) rotate(-14deg);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(18px, -22px, 0) rotate(22deg);
+  }
+}
+
+@keyframes petalDriftB {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translate3d(12px, 16px, 0) rotate(0deg) scale(0.86);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(-16px, -20px, 0) rotate(35deg) scale(1.12);
+  }
+}
+
+@keyframes petalDriftC {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: translate3d(14px, -12px, 0) rotate(18deg);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(-16px, 18px, 0) rotate(-20deg);
+  }
+}
+
+/* Refresh & Re-entry Fade-In Choreography */
+.site-anim-enabled .page-shell {
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-anim-enabled.is-pre-enter .page-shell {
+  opacity: 0;
+}
+
+.site-anim-enabled.is-entering .page-shell {
+  opacity: 1;
+}
+
+.site-anim-enabled .fade-stagger {
+  transition:
+    opacity 0.74s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.74s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.site-anim-enabled.is-pre-enter .fade-stagger {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.site-anim-enabled.is-pre-enter .hero-visual.fade-stagger,
+.site-anim-enabled.is-pre-enter .hero-mobile-arch.fade-stagger {
+  transform: translate3d(0, 16px, 0) scale(0.965);
+}
+
+.site-anim-enabled.is-entering .fade-stagger {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.site-anim-enabled.is-entering .fade-stagger--1 {
+  transition-delay: 0.06s;
+}
+
+.site-anim-enabled.is-entering .fade-stagger--2 {
+  transition-delay: 0.14s;
+}
+
+.site-anim-enabled.is-entering .fade-stagger--3 {
+  transition-delay: 0.22s;
+}
+
+.site-anim-enabled.is-entering .fade-stagger--4 {
+  transition-delay: 0.30s;
+}
+
+.site-anim-enabled.is-entering .fade-stagger--5 {
+  transition-delay: 0.38s;
+}
+
+.site-anim-enabled .hero-illustrations {
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.site-anim-enabled.is-pre-enter .hero-illustrations {
+  opacity: 0;
+}
+
+.site-anim-enabled.is-entering .hero-illustrations {
+  opacity: 1;
+}
+
+.site-anim-enabled .scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.site-anim-enabled .scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-branch-sway,
+  .svg-branch-sway-reverse,
+  .svg-leaf-sway-a,
+  .svg-leaf-sway-b,
+  .svg-blossom-pulse,
+  .svg-moon-float,
+  .svg-lantern-swing,
+  .svg-lantern-glow,
+  .svg-flame-flicker,
+  .svg-rings-float,
+  .svg-star,
+  .svg-crest-wing--left,
+  .svg-crest-wing--right,
+  .svg-crest-emblem,
+  .arch-seal-wreath,
+  .arch-seal-rings,
+  .petal-mote {
+    animation: none !important;
+  }
+
+  .site-anim-enabled .page-shell,
+  .site-anim-enabled .fade-stagger,
+  .site-anim-enabled .hero-illustrations,
+  .site-anim-enabled .scroll-reveal {
+    transition-duration: 0.25s !important;
+    transition-delay: 0s !important;
+    transform: none !important;
   }
 }

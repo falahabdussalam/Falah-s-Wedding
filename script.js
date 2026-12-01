@@ -37,6 +37,9 @@
     activeVenue: 'jamaath',
     lastRsvp: null,
     refreshTimer: null,
+    enterFrame1: null,
+    enterFrame2: null,
+    hasPlayedInitialEnter: false,
   };
 
   const venueButtons = document.querySelectorAll('[data-venue]');
@@ -530,15 +533,132 @@
     });
   }
 
-  function initFreshPage() {
+  const REVEAL_SELECTORS = [
+    '.schedule-header',
+    '.events-grid',
+    '.editorial-banner',
+    '.map-section-header',
+    '.map-workspace',
+    '.rsvp-card',
+    '.footer-inner',
+  ];
+  let scrollObserver = null;
+
+  function getRevealElements() {
+    return Array.from(document.querySelectorAll(REVEAL_SELECTORS.join(',')));
+  }
+
+  function revealVisibleBlocks() {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    getRevealElements().forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh * 0.94 && rect.bottom >= 0) {
+        el.classList.add('is-revealed');
+        if (scrollObserver) {
+          scrollObserver.unobserve(el);
+        }
+      }
+    });
+  }
+
+  function setupScrollReveals(resetFirst) {
+    const targets = getRevealElements();
+    if (!targets.length) return;
+
+    if (scrollObserver) {
+      scrollObserver.disconnect();
+      scrollObserver = null;
+    }
+
+    targets.forEach((el) => {
+      el.classList.add('scroll-reveal');
+      if (resetFirst) {
+        el.classList.remove('is-revealed');
+      }
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
+    scrollObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            scrollObserver?.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.02,
+        rootMargin: '0px 0px -10px 0px',
+      }
+    );
+
+    targets.forEach((el) => scrollObserver.observe(el));
+    revealVisibleBlocks();
+  }
+
+  function triggerSiteFadeIn() {
+    const root = document.documentElement;
+    if (state.enterFrame1) {
+      window.cancelAnimationFrame(state.enterFrame1);
+      state.enterFrame1 = null;
+    }
+    if (state.enterFrame2) {
+      window.cancelAnimationFrame(state.enterFrame2);
+      state.enterFrame2 = null;
+    }
+
+    root.classList.add('site-anim-enabled', 'is-pre-enter');
+    root.classList.remove('is-entering');
+    setupScrollReveals(true);
+
+    // Force style calculation before transitioning from opacity 0 -> 1
+    void root.offsetHeight;
+
+    state.enterFrame1 = window.requestAnimationFrame(() => {
+      state.enterFrame1 = null;
+      state.enterFrame2 = window.requestAnimationFrame(() => {
+        state.enterFrame2 = null;
+        root.classList.remove('is-pre-enter');
+        root.classList.add('is-entering');
+        revealVisibleBlocks();
+      });
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+      const targetId = anchor.getAttribute('href')?.slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+      targetEl.querySelectorAll('.scroll-reveal').forEach((el) => {
+        el.classList.add('is-revealed');
+      });
+    });
+  });
+
+  function initFreshPage({ replayFade = true } = {}) {
     resetPageToFreshState();
     syncMapScale();
     syncResponsivePlaceholders();
     ensureFreshTopScroll();
+
+    if (replayFade) {
+      triggerSiteFadeIn();
+      state.hasPlayedInitialEnter = true;
+    } else {
+      revealVisibleBlocks();
+    }
   }
 
   window.addEventListener('pageshow', (event) => {
-    initFreshPage();
+    const shouldReplay = event.persisted || !state.hasPlayedInitialEnter;
+    initFreshPage({ replayFade: shouldReplay });
     if (event.persisted) {
       stripUrlHash();
       window.scrollTo(0, 0);
@@ -547,8 +667,11 @@
 
   window.addEventListener('pagehide', () => {
     resetFormFields();
+    const root = document.documentElement;
+    root.classList.add('site-anim-enabled', 'is-pre-enter');
+    root.classList.remove('is-entering');
   });
 
-  // Initialize fresh page state
-  initFreshPage();
+  // Initialize fresh page state and entrance animation
+  initFreshPage({ replayFade: true });
 })();

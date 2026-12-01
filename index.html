@@ -15,6 +15,16 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,600,0,0&family=Onest:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add('site-anim-enabled', 'is-pre-enter');
+      window.setTimeout(function () {
+        var root = document.documentElement;
+        if (root.classList.contains('is-pre-enter') && !root.classList.contains('is-entering')) {
+          root.classList.remove('is-pre-enter');
+          root.classList.add('is-entering');
+        }
+      }, 1200);
+    </script>
   </head>
   <body id="top">
     <div class="page-shell">
@@ -45,9 +55,322 @@
       <main class="site-main">
         <!-- Section: Hero Cover -->
         <section class="hero-section" aria-labelledby="couple-heading">
+          <!-- Continuous Ambient Wedding Illustrations -->
+          <div class="hero-illustrations" aria-hidden="true">
+            <!-- Top-Left Olive & Jasmine Branch -->
+            <svg
+              class="hero-illus hero-illus--floral-tl"
+              viewBox="0 0 210 230"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g class="svg-branch-sway">
+                <path
+                  d="M-8 34C38 42 74 72 98 118C112 145 128 164 152 178"
+                  stroke="#9AA69C"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M44 58C48 94 42 128 24 158"
+                  stroke="#9AA69C"
+                  stroke-width="1.15"
+                  stroke-linecap="round"
+                />
+                <g class="svg-leaf-sway-a">
+                  <path
+                    d="M32 54C16 40 16 20 34 14C46 28 45 45 32 54Z"
+                    fill="#E3EAE4"
+                    stroke="#7D8880"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M66 76C78 55 100 50 112 62C100 78 82 84 66 76Z"
+                    fill="#E3EAE4"
+                    stroke="#7D8880"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M42 106C22 104 10 118 14 134C30 134 42 122 42 106Z"
+                    fill="#E3EAE4"
+                    stroke="#7D8880"
+                    stroke-width="1.1"
+                  />
+                </g>
+                <g class="svg-leaf-sway-b">
+                  <path
+                    d="M84 106C64 108 52 124 58 140C74 138 86 124 84 106Z"
+                    fill="#EAE5DB"
+                    stroke="#9B8359"
+                    stroke-width="1.05"
+                  />
+                  <path
+                    d="M112 146C128 132 150 132 162 146C146 158 126 158 112 146Z"
+                    fill="#E3EAE4"
+                    stroke="#7D8880"
+                    stroke-width="1.1"
+                  />
+                </g>
+                <!-- Jasmine Blossom 1 -->
+                <g class="svg-blossom-pulse">
+                  <circle cx="98" cy="118" r="14" fill="#B08D57" opacity="0.12" />
+                  <path
+                    d="M98 103C102 109 102 114 98 118C94 114 94 109 98 103Z"
+                    fill="#FDF9F3"
+                    stroke="#B08D57"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M112 113C106 116 101 116 98 118C101 112 106 110 112 113Z"
+                    fill="#FDF9F3"
+                    stroke="#B08D57"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M107 130C101 126 99 122 98 118C103 119 107 124 107 130Z"
+                    fill="#FDF9F3"
+                    stroke="#B08D57"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M89 130C89 124 93 119 98 118C97 122 95 126 89 130Z"
+                    fill="#FDF9F3"
+                    stroke="#B08D57"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M84 113C90 110 95 112 98 118C95 116 90 116 84 113Z"
+                    fill="#FDF9F3"
+                    stroke="#B08D57"
+                    stroke-width="1.1"
+                  />
+                  <circle cx="98" cy="118" r="3" fill="#B08D57" />
+                </g>
+                <!-- Small Jasmine Bud -->
+                <g class="svg-blossom-pulse svg-blossom-pulse--delayed">
+                  <circle cx="152" cy="178" r="7.5" fill="#FDF9F3" stroke="#B08D57" stroke-width="1.1" />
+                  <circle cx="152" cy="178" r="2.5" fill="#B08D57" />
+                  <circle cx="24" cy="158" r="6" fill="#FDF9F3" stroke="#B08D57" stroke-width="1.05" />
+                  <circle cx="24" cy="158" r="2" fill="#B08D57" />
+                </g>
+              </g>
+            </svg>
+
+            <!-- Top-Right Crescent Moon, Heritage Brass Lantern & Twinkling Stars -->
+            <svg
+              class="hero-illus hero-illus--celestial"
+              viewBox="0 0 180 260"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Delicate Crescent Moon -->
+              <g class="svg-moon-float">
+                <path
+                  d="M142 22C129 24 119 35 120 49C121 63 132 73 146 73C135 69 129 59 130 47C131 36 135 28 142 22Z"
+                  fill="#B08D57"
+                  fill-opacity="0.22"
+                  stroke="#B08D57"
+                  stroke-width="1.25"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- Twinkling Stars -->
+              <g class="svg-star svg-star--1">
+                <path
+                  d="M36 42L38.2 48.8L45 51L38.2 53.2L36 60L33.8 53.2L27 51L33.8 48.8L36 42Z"
+                  fill="#B08D57"
+                />
+              </g>
+              <g class="svg-star svg-star--2">
+                <path
+                  d="M150 96L151.6 101.4L157 103L151.6 104.6L150 110L148.4 104.6L143 103L148.4 101.4L150 96Z"
+                  fill="#B08D57"
+                />
+              </g>
+              <g class="svg-star svg-star--3">
+                <path
+                  d="M28 144L29.4 148.6L34 150L29.4 151.4L28 156L26.6 151.4L22 150L26.6 148.6L28 144Z"
+                  fill="#775928"
+                />
+              </g>
+
+              <!-- Hanging Heritage Lantern -->
+              <g class="svg-lantern-swing">
+                <line x1="86" y1="0" x2="86" y2="54" stroke="#B08D57" stroke-width="1.2" stroke-dasharray="3 2.5" />
+                <circle cx="86" cy="59" r="5" stroke="#B08D57" stroke-width="1.2" fill="#FDF9F3" />
+                <!-- Warm Inner Glow -->
+                <circle class="svg-lantern-glow" cx="86" cy="116" r="30" fill="#B08D57" />
+                <!-- Lantern Dome -->
+                <path
+                  d="M72 80C72 70 79 64 86 64C93 64 100 70 100 80H72Z"
+                  fill="#F7F3ED"
+                  stroke="#B08D57"
+                  stroke-width="1.3"
+                />
+                <rect x="67" y="80" width="38" height="5" rx="2" fill="#FDF9F3" stroke="#B08D57" stroke-width="1.2" />
+                <!-- Lantern Body & Glass Pane -->
+                <path
+                  d="M70 85L65 138L73 146H99L107 138L102 85H70Z"
+                  fill="#FDF9F3"
+                  fill-opacity="0.86"
+                  stroke="#B08D57"
+                  stroke-width="1.3"
+                  stroke-linejoin="round"
+                />
+                <!-- Lattice Arch inside Lantern -->
+                <path
+                  d="M76 145V105C76 98 80 93 86 93C92 93 96 98 96 105V145"
+                  stroke="#775928"
+                  stroke-width="1"
+                  stroke-opacity="0.72"
+                />
+                <!-- Candle & Flame -->
+                <rect x="83" y="121" width="6" height="19" rx="1.5" fill="#F1EDE7" stroke="#B08D57" stroke-width="0.9" />
+                <path
+                  class="svg-flame-flicker"
+                  d="M86 108C88.8 112 89.2 116.5 86 119C82.8 116.5 83.2 112 86 108Z"
+                  fill="#B08D57"
+                />
+                <!-- Bottom Finial -->
+                <path d="M77 146L86 160L95 146H77Z" fill="#F7F3ED" stroke="#B08D57" stroke-width="1.2" stroke-linejoin="round" />
+                <circle cx="86" cy="165" r="2.3" fill="#B08D57" />
+              </g>
+            </svg>
+
+            <!-- Bottom-Left Intertwined Wedding Rings & Botanical Sprig -->
+            <svg
+              class="hero-illus hero-illus--rings-bl"
+              viewBox="0 0 164 116"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g class="svg-rings-float">
+                <!-- Left Band -->
+                <circle cx="62" cy="54" r="24" stroke="#B08D57" stroke-width="2" />
+                <circle cx="62" cy="54" r="20.5" stroke="#775928" stroke-width="0.8" stroke-opacity="0.55" />
+                <!-- Right Band -->
+                <circle cx="96" cy="56" r="24" stroke="#012D1D" stroke-opacity="0.78" stroke-width="2" />
+                <circle cx="96" cy="56" r="20.5" stroke="#B08D57" stroke-width="0.9" stroke-opacity="0.7" />
+                <!-- Diamond Sparkle -->
+                <g class="svg-star svg-star--ring">
+                  <path
+                    d="M79 18L81.2 25.2L88.5 27.5L81.2 29.8L79 37L76.8 29.8L69.5 27.5L76.8 25.2L79 18Z"
+                    fill="#B08D57"
+                  />
+                </g>
+                <!-- Cradling Olive Leaves -->
+                <path
+                  d="M26 88C46 92 64 90 80 86C96 90 114 92 136 86"
+                  stroke="#9AA69C"
+                  stroke-width="1.15"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M44 89C38 77 44 68 55 72C55 81 50 87 44 89Z"
+                  fill="#DDE4DE"
+                  stroke="#7D8880"
+                  stroke-width="1"
+                />
+                <path
+                  d="M114 89C106 83 105 73 115 69C123 75 121 84 114 89Z"
+                  fill="#DDE4DE"
+                  stroke="#7D8880"
+                  stroke-width="1"
+                />
+              </g>
+            </svg>
+
+            <!-- Bottom-Right Olive & Jasmine Corner Flourish -->
+            <svg
+              class="hero-illus hero-illus--floral-br"
+              viewBox="0 0 190 160"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g class="svg-branch-sway-reverse">
+                <path
+                  d="M196 138C152 132 118 112 88 80C70 61 52 50 28 42"
+                  stroke="#9AA69C"
+                  stroke-width="1.3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M148 122C140 94 146 68 164 46"
+                  stroke="#9AA69C"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M124 108C104 108 92 120 96 134C112 134 124 122 124 108Z"
+                  fill="#E3EAE4"
+                  stroke="#7D8880"
+                  stroke-width="1.05"
+                />
+                <path
+                  d="M150 84C166 74 178 58 172 44C158 50 148 66 150 84Z"
+                  fill="#E3EAE4"
+                  stroke="#7D8880"
+                  stroke-width="1.05"
+                />
+                <path
+                  d="M78 72C78 54 64 42 50 48C54 62 66 72 78 72Z"
+                  fill="#EAE5DB"
+                  stroke="#9B8359"
+                  stroke-width="1"
+                />
+                <g class="svg-blossom-pulse">
+                  <circle cx="88" cy="80" r="9.5" fill="#FDF9F3" stroke="#B08D57" stroke-width="1.1" />
+                  <circle cx="88" cy="80" r="3" fill="#B08D57" />
+                  <circle cx="28" cy="42" r="6" fill="#FDF9F3" stroke="#B08D57" stroke-width="1" />
+                  <circle cx="28" cy="42" r="2" fill="#B08D57" />
+                </g>
+              </g>
+            </svg>
+
+            <!-- Continuous Drifting Petals & Gold Starlight Motes -->
+            <div class="hero-petals-field">
+              <span class="petal-mote petal-mote--1">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 1C13 4 15 9 9 17C3 9 5 4 9 1Z" fill="#B08D57" fill-opacity="0.32" stroke="#B08D57" stroke-width="0.9" />
+                </svg>
+              </span>
+              <span class="petal-mote petal-mote--2">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z" fill="#B08D57" />
+                </svg>
+              </span>
+              <span class="petal-mote petal-mote--3">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 2C15 8 11 14 4 16C3 10 8 4 14 2Z" fill="#DDE4DE" stroke="#7D8880" stroke-width="0.95" />
+                </svg>
+              </span>
+              <span class="petal-mote petal-mote--4">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="8" cy="8" r="3" fill="#B08D57" />
+                </svg>
+              </span>
+              <span class="petal-mote petal-mote--5">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 1C13 4 15 9 9 17C3 9 5 4 9 1Z" fill="#FDF9F3" stroke="#B08D57" stroke-width="0.95" />
+                </svg>
+              </span>
+              <span class="petal-mote petal-mote--6">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 1L9.4 6.6L15 8L9.4 9.4L8 15L6.6 9.4L1 8L6.6 6.6L8 1Z" fill="#775928" />
+                </svg>
+              </span>
+              <span class="petal-mote petal-mote--7">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 2C15 8 11 14 4 16C3 10 8 4 14 2Z" fill="#F1EDE7" stroke="#B08D57" stroke-width="0.9" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
           <div class="hero-grid">
             <div class="hero-content">
-              <div class="hero-eyebrow-group">
+              <div class="hero-eyebrow-group fade-stagger fade-stagger--1">
                 <p class="bismillah">Bismillah-ir-Rahman-ir-Rahim</p>
                 <p class="hero-eyebrow">
                   <span class="desktop-inline"
@@ -57,8 +380,37 @@
                 </p>
               </div>
 
-              <div class="hero-mobile-arch">
+              <div class="hero-mobile-arch fade-stagger fade-stagger--2">
                 <figure class="arch-figure arch-figure--mobile">
+                  <svg
+                    class="arch-crest"
+                    viewBox="0 0 200 46"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <g class="svg-crest-wing--left">
+                      <path d="M84 26C62 24 44 29 26 37" stroke="#9AA69C" stroke-width="1.25" stroke-linecap="round" />
+                      <path d="M62 26C56 17 45 14 38 20C44 26 54 29 62 26Z" fill="#DDE4DE" stroke="#7D8880" stroke-width="1" />
+                      <circle cx="24" cy="37" r="3" fill="#FDF9F3" stroke="#B08D57" stroke-width="1" />
+                    </g>
+                    <g class="svg-crest-wing--right">
+                      <path d="M116 26C138 24 156 29 174 37" stroke="#9AA69C" stroke-width="1.25" stroke-linecap="round" />
+                      <path d="M138 26C144 17 155 14 162 20C156 26 146 29 138 26Z" fill="#DDE4DE" stroke="#7D8880" stroke-width="1" />
+                      <circle cx="176" cy="37" r="3" fill="#FDF9F3" stroke="#B08D57" stroke-width="1" />
+                    </g>
+                    <g class="svg-crest-emblem">
+                      <circle cx="100" cy="22" r="14" fill="#FDF9F3" stroke="#C1C8C2" stroke-width="1" />
+                      <path
+                        d="M104 14C98.5 14.4 94.5 19 95 24.4C95.5 29.4 99.6 33 104.8 33C100.8 31.2 98.8 27.6 99 23.4C99.2 19.6 101 16.4 104 14Z"
+                        fill="#B08D57"
+                      />
+                      <path
+                        d="M106 16L107 18.8L109.8 19.8L107 20.8L106 23.6L105 20.8L102.2 19.8L105 18.8L106 16Z"
+                        fill="#012D1D"
+                      />
+                    </g>
+                  </svg>
                   <div class="arch-image-frame">
                     <img
                       class="arch-image"
@@ -66,21 +418,84 @@
                       alt="Portrait of Falah Abdussalam Nurani"
                     />
                   </div>
+                  <div class="arch-seal-badge" aria-hidden="true">
+                    <svg
+                      class="arch-seal-wreath"
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="40"
+                        cy="40"
+                        r="33"
+                        stroke="#B08D57"
+                        stroke-width="1"
+                        stroke-dasharray="2.5 4.5"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="40" cy="6" r="2.2" fill="#B08D57" />
+                      <circle cx="74" cy="40" r="2.2" fill="#B08D57" />
+                      <circle cx="40" cy="74" r="2.2" fill="#B08D57" />
+                      <circle cx="6" cy="40" r="2.2" fill="#B08D57" />
+                    </svg>
+                    <svg
+                      class="arch-seal-rings"
+                      viewBox="0 0 48 48"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle cx="19.5" cy="25" r="8.5" stroke="#B08D57" stroke-width="1.7" />
+                      <circle cx="28.5" cy="25" r="8.5" stroke="#012D1D" stroke-width="1.7" />
+                      <path
+                        d="M24 10L25.1 13.4L28.5 14.5L25.1 15.6L24 19L22.9 15.6L19.5 14.5L22.9 13.4L24 10Z"
+                        fill="#B08D57"
+                      />
+                    </svg>
+                  </div>
                 </figure>
               </div>
 
-              <div class="names-divider-block">
+              <div class="names-divider-block fade-stagger fade-stagger--2">
                 <h1 id="couple-heading" class="groom-name">
                   <span class="desktop-inline"
                     >Falah Abdussalam<br />Nurani</span
                   >
                   <span class="mobile-inline">Falah Abdussalam Nurani</span>
                 </h1>
-                <p class="ampersand" aria-hidden="true">&amp;</p>
+                <div class="ampersand-row">
+                  <svg
+                    class="ampersand-branch ampersand-branch--left"
+                    viewBox="0 0 64 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 8H58" stroke="#C1C8C2" stroke-width="1" stroke-linecap="round" />
+                    <path d="M40 8C44 3 50 3 54 8C50 11 44 11 40 8Z" fill="#DDE4DE" stroke="#B08D57" stroke-width="0.9" />
+                  </svg>
+                  <p class="ampersand" aria-hidden="true">&amp;</p>
+                  <svg
+                    class="ampersand-branch ampersand-branch--right"
+                    viewBox="0 0 96 18"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 9H82" stroke="#C1C8C2" stroke-width="1" stroke-linecap="round" />
+                    <path d="M18 9C24 3 32 3 38 9C32 13 24 13 18 9Z" fill="#DDE4DE" stroke="#B08D57" stroke-width="0.95" />
+                    <path d="M48 9C53 4 59 4 64 9C59 12 53 12 48 9Z" fill="#F7F3ED" stroke="#B08D57" stroke-width="0.9" />
+                    <path
+                      class="svg-star svg-star--inline"
+                      d="M89 3L90.2 7.2L94.4 8.4L90.2 9.6L89 13.8L87.8 9.6L83.6 8.4L87.8 7.2L89 3Z"
+                      fill="#B08D57"
+                    />
+                  </svg>
+                </div>
                 <p class="bride-name">Fathima Suhaila</p>
               </div>
 
-              <p class="hero-description">
+              <p class="hero-description fade-stagger fade-stagger--3">
                 <span class="desktop-inline"
                   >With gratitude to the Almighty, we joyfully request the honour of your<br
                     class="desktop-br"
@@ -96,7 +511,7 @@
                 >
               </p>
 
-              <div class="hero-meta-desktop">
+              <div class="hero-meta-desktop fade-stagger fade-stagger--4">
                 <div class="hero-meta-item hero-meta-item--bordered">
                   <span class="meta-label">WEDDING DATE</span>
                   <span class="meta-value">Monday, 18 January 2027</span>
@@ -107,12 +522,12 @@
                 </div>
               </div>
 
-              <div class="hero-meta-mobile">
+              <div class="hero-meta-mobile fade-stagger fade-stagger--4">
                 <span class="meta-date-mono">MONDAY, 18 JANUARY 2027</span>
                 <span class="meta-town-serif">Kondangeri, Kodagu</span>
               </div>
 
-              <div class="hero-actions">
+              <div class="hero-actions fade-stagger fade-stagger--5">
                 <a class="btn-primary" href="#rsvp">Confirm Attendance</a>
                 <a class="btn-secondary" href="#location">
                   <span class="material-symbols-outlined btn-icon-brass" aria-hidden="true"
@@ -123,14 +538,78 @@
               </div>
             </div>
 
-            <div class="hero-visual">
+            <div class="hero-visual fade-stagger fade-stagger--3">
               <figure class="arch-figure arch-figure--desktop">
+                <svg
+                  class="arch-crest"
+                  viewBox="0 0 200 46"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <g class="svg-crest-wing--left">
+                    <path d="M84 26C62 24 44 29 26 37" stroke="#9AA69C" stroke-width="1.25" stroke-linecap="round" />
+                    <path d="M62 26C56 17 45 14 38 20C44 26 54 29 62 26Z" fill="#DDE4DE" stroke="#7D8880" stroke-width="1" />
+                    <circle cx="24" cy="37" r="3" fill="#FDF9F3" stroke="#B08D57" stroke-width="1" />
+                  </g>
+                  <g class="svg-crest-wing--right">
+                    <path d="M116 26C138 24 156 29 174 37" stroke="#9AA69C" stroke-width="1.25" stroke-linecap="round" />
+                    <path d="M138 26C144 17 155 14 162 20C156 26 146 29 138 26Z" fill="#DDE4DE" stroke="#7D8880" stroke-width="1" />
+                    <circle cx="176" cy="37" r="3" fill="#FDF9F3" stroke="#B08D57" stroke-width="1" />
+                  </g>
+                  <g class="svg-crest-emblem">
+                    <circle cx="100" cy="22" r="14" fill="#FDF9F3" stroke="#C1C8C2" stroke-width="1" />
+                    <path
+                      d="M104 14C98.5 14.4 94.5 19 95 24.4C95.5 29.4 99.6 33 104.8 33C100.8 31.2 98.8 27.6 99 23.4C99.2 19.6 101 16.4 104 14Z"
+                      fill="#B08D57"
+                    />
+                    <path
+                      d="M106 16L107 18.8L109.8 19.8L107 20.8L106 23.6L105 20.8L102.2 19.8L105 18.8L106 16Z"
+                      fill="#012D1D"
+                    />
+                  </g>
+                </svg>
                 <div class="arch-image-frame">
                   <img
                     class="arch-image"
                     src="assets/images/groom-portrait.png"
                     alt="Portrait of Falah Abdussalam Nurani"
                   />
+                </div>
+                <div class="arch-seal-badge" aria-hidden="true">
+                  <svg
+                    class="arch-seal-wreath"
+                    viewBox="0 0 80 80"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="33"
+                      stroke="#B08D57"
+                      stroke-width="1"
+                      stroke-dasharray="2.5 4.5"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="40" cy="6" r="2.2" fill="#B08D57" />
+                    <circle cx="74" cy="40" r="2.2" fill="#B08D57" />
+                    <circle cx="40" cy="74" r="2.2" fill="#B08D57" />
+                    <circle cx="6" cy="40" r="2.2" fill="#B08D57" />
+                  </svg>
+                  <svg
+                    class="arch-seal-rings"
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle cx="19.5" cy="25" r="8.5" stroke="#B08D57" stroke-width="1.7" />
+                    <circle cx="28.5" cy="25" r="8.5" stroke="#012D1D" stroke-width="1.7" />
+                    <path
+                      d="M24 10L25.1 13.4L28.5 14.5L25.1 15.6L24 19L22.9 15.6L19.5 14.5L22.9 13.4L24 10Z"
+                      fill="#B08D57"
+                    />
+                  </svg>
                 </div>
                 <figcaption class="arch-caption">18 · JAN · 2027 · KONDANGERI</figcaption>
               </figure>
