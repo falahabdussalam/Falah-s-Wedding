@@ -180,9 +180,15 @@
   const guestNameError = document.getElementById('guest-name-error');
   const guestPhoneInput = document.getElementById('guest-phone');
   const guestPhoneError = document.getElementById('guest-phone-error');
-  const guestCountSelect = document.getElementById('guest-count');
+  const guestCountInput = document.getElementById('guest-count');
+  const guestCountError = document.getElementById('guest-count-error');
   const eventsSelect = document.getElementById('events-attending');
   const wishesTextarea = document.getElementById('wedding-wishes');
+
+  function clearInputError(inputEl, errorEl) {
+    if (inputEl) inputEl.classList.remove('has-error');
+    if (errorEl) errorEl.textContent = '';
+  }
 
   function updateAttendanceUI() {
     const selected = document.querySelector('input[name="attendance"]:checked')?.value || 'accept';
@@ -194,10 +200,10 @@
     });
 
     const isDecline = selected === 'decline';
-    [guestCountSelect, eventsSelect].forEach((sel) => {
-      if (!sel) return;
-      sel.disabled = isDecline;
-      const group = sel.closest('.field-group');
+    [guestCountInput, eventsSelect].forEach((field) => {
+      if (!field) return;
+      field.disabled = isDecline;
+      const group = field.closest('.field-group');
       if (group) {
         group.classList.toggle('is-dimmed', isDecline);
       }
@@ -206,8 +212,14 @@
     if (guestPhoneInput) {
       guestPhoneInput.required = !isDecline;
       if (isDecline) {
-        guestPhoneInput.classList.remove('has-error');
-        if (guestPhoneError) guestPhoneError.textContent = '';
+        clearInputError(guestPhoneInput, guestPhoneError);
+      }
+    }
+
+    if (guestCountInput) {
+      guestCountInput.required = !isDecline;
+      if (isDecline) {
+        clearInputError(guestCountInput, guestCountError);
       }
     }
   }
@@ -219,8 +231,7 @@
   if (guestNameInput) {
     guestNameInput.addEventListener('input', () => {
       if (guestNameInput.value.trim()) {
-        guestNameInput.classList.remove('has-error');
-        if (guestNameError) guestNameError.textContent = '';
+        clearInputError(guestNameInput, guestNameError);
       }
     });
   }
@@ -228,14 +239,29 @@
   if (guestPhoneInput) {
     guestPhoneInput.addEventListener('input', () => {
       if (guestPhoneInput.value.trim()) {
-        guestPhoneInput.classList.remove('has-error');
-        if (guestPhoneError) guestPhoneError.textContent = '';
+        clearInputError(guestPhoneInput, guestPhoneError);
+      }
+    });
+  }
+
+  if (guestCountInput) {
+    guestCountInput.addEventListener('input', () => {
+      const digitsOnly = guestCountInput.value.replace(/\D+/g, '');
+      if (guestCountInput.value !== digitsOnly) {
+        guestCountInput.value = digitsOnly;
+      }
+      const parsed = Number.parseInt(digitsOnly, 10);
+      if (Number.isInteger(parsed) && parsed >= 1) {
+        clearInputError(guestCountInput, guestCountError);
       }
     });
   }
 
   function buildGoogleFormPayload(data) {
     const isDecline = data.attendance === 'decline';
+    const countNum = Number.parseInt(data.guestCountValue, 10);
+    const isStandardCount = countNum >= 1 && countNum <= 5;
+    const googleGuestOption = isDecline ? '1' : isStandardCount ? String(countNum) : 'More';
     const params = new URLSearchParams();
 
     params.set(
@@ -246,22 +272,26 @@
       GOOGLE_FORM_FIELDS.phone,
       data.phone || 'Not provided'
     );
-    params.set(
-      GOOGLE_FORM_FIELDS.guestCount,
-      isDecline ? '1' : data.guestCountValue
-    );
+    params.set(GOOGLE_FORM_FIELDS.guestCount, googleGuestOption);
     params.set(
       GOOGLE_FORM_FIELDS.eventsAttending,
       isDecline ? 'Both Nikah & Reception' : data.eventsAttending
     );
-    params.set(
-      GOOGLE_FORM_FIELDS.wishes,
-      isDecline
-        ? data.wishes
-          ? `[Regretfully declines — Sending duas] ${data.wishes}`
-          : 'Regretfully declines — Sending duas'
-        : data.wishes || 'Warm prayers and best wishes for Falah & Suhaila.'
-    );
+
+    let wishesText;
+    if (isDecline) {
+      wishesText = data.wishes
+        ? `[Regretfully declines — Sending duas] ${data.wishes}`
+        : 'Regretfully declines — Sending duas';
+    } else if (!isStandardCount && Number.isInteger(countNum) && countNum > 5) {
+      wishesText = data.wishes
+        ? `[Total Guests: ${countNum}] ${data.wishes}`
+        : `[Total Guests: ${countNum}] Warm prayers and best wishes for Falah & Suhaila.`;
+    } else {
+      wishesText = data.wishes || 'Warm prayers and best wishes for Falah & Suhaila.';
+    }
+
+    params.set(GOOGLE_FORM_FIELDS.wishes, wishesText);
 
     params.set('fvv', '1');
     params.set('pageHistory', '0');
@@ -314,10 +344,9 @@
   }
 
   function clearFieldValidation() {
-    if (guestNameInput) guestNameInput.classList.remove('has-error');
-    if (guestNameError) guestNameError.textContent = '';
-    if (guestPhoneInput) guestPhoneInput.classList.remove('has-error');
-    if (guestPhoneError) guestPhoneError.textContent = '';
+    clearInputError(guestNameInput, guestNameError);
+    clearInputError(guestPhoneInput, guestPhoneError);
+    clearInputError(guestCountInput, guestCountError);
     clearSubmitError();
   }
 
@@ -333,7 +362,7 @@
 
     if (guestNameInput) guestNameInput.value = '';
     if (guestPhoneInput) guestPhoneInput.value = '';
-    if (guestCountSelect) guestCountSelect.value = '2';
+    if (guestCountInput) guestCountInput.value = '';
     if (eventsSelect) eventsSelect.value = 'Both Nikah & Reception';
     if (wishesTextarea) wishesTextarea.value = '';
 
@@ -471,20 +500,38 @@
         }
       }
 
+      const rawGuestCount = guestCountInput ? guestCountInput.value.trim() : '';
+      const parsedGuestCount = Number.parseInt(rawGuestCount, 10);
+      const isValidGuestCount =
+        /^\d+$/.test(rawGuestCount) && Number.isInteger(parsedGuestCount) && parsedGuestCount >= 1;
+      let hasCountError = false;
+
+      if (!isDecline && !isValidGuestCount) {
+        hasError = true;
+        hasCountError = true;
+        if (guestCountInput) guestCountInput.classList.add('has-error');
+        if (guestCountError) {
+          guestCountError.textContent = rawGuestCount
+            ? 'Please enter at least 1 guest.'
+            : 'Please enter the number of guests.';
+        }
+      }
+
       if (hasError) {
         if (!fullName && guestNameInput) {
           guestNameInput.focus();
         } else if (!isDecline && !phone && guestPhoneInput) {
           guestPhoneInput.focus();
+        } else if (hasCountError && guestCountInput) {
+          guestCountInput.focus();
         }
         return;
       }
 
-      const guestCountValue = guestCountSelect ? guestCountSelect.value : '2';
+      const guestCountNumber = !isDecline && isValidGuestCount ? parsedGuestCount : 1;
+      const guestCountValue = String(guestCountNumber);
       const guestCountLabel =
-        guestCountSelect && guestCountSelect.selectedOptions[0]
-          ? guestCountSelect.selectedOptions[0].textContent.trim()
-          : '2 Guests';
+        guestCountNumber === 1 ? '1 Guest' : `${guestCountNumber} Guests`;
 
       const payload = {
         attendance,

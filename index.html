@@ -1227,24 +1227,21 @@
               <div class="form-row-two">
                 <label class="field-group" for="guest-count">
                   <span class="field-label">Number of Guests</span>
-                  <span class="select-wrap">
-                    <select id="guest-count" name="guestCount" class="select-input">
-                      <option value="1">1 Guest</option>
-                      <option value="2" selected>2 Guests</option>
-                      <option value="3">3 Guests</option>
-                      <option value="4">4 Guests</option>
-                      <option value="5">5 Guests</option>
-                      <option value="More">More (5+ Guests)</option>
-                    </select>
-                    <img
-                      class="select-chevron"
-                      src="assets/icons/select-chevron.svg"
-                      width="22.5"
-                      height="22.5"
-                      alt=""
-                      aria-hidden="true"
-                    />
-                  </span>
+                  <input
+                    id="guest-count"
+                    name="guestCount"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="3"
+                    class="text-input"
+                    required
+                    autocomplete="off"
+                    placeholder="e.g., 2"
+                    data-desktop-placeholder="e.g., 2"
+                    data-mobile-placeholder="e.g., 2"
+                  />
+                  <span id="guest-count-error" class="field-error" role="alert"></span>
                 </label>
 
                 <label class="field-group" for="events-attending">
