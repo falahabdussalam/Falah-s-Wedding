@@ -1,6 +1,8 @@
 (() => {
   const STORAGE_KEY = 'wedding_rsvp_falah_suhaila_v1';
   const SUBMIT_RELOAD_FLAG = 'wedding_rsvp_just_submitted_v1';
+  const WEDDING_TARGET_MS = Date.parse('2027-01-18T11:30:00+05:30');
+  const WEDDING_DAY_END_MS = Date.parse('2027-01-18T23:59:59+05:30');
 
   const GOOGLE_FORM_URL = 'https://forms.gle/Rctg5Eo74YHm34Cy8';
   const GOOGLE_FORM_ACTION =
@@ -37,6 +39,7 @@
     activeVenue: 'jamaath',
     lastRsvp: null,
     refreshTimer: null,
+    countdownTimer: null,
     enterFrame1: null,
     enterFrame2: null,
     hasPlayedInitialEnter: false,
@@ -581,6 +584,7 @@
   }
 
   const REVEAL_SELECTORS = [
+    '.countdown-card',
     '.schedule-header',
     '.events-grid',
     '.editorial-banner',
@@ -589,6 +593,92 @@
     '.rsvp-card',
     '.footer-inner',
   ];
+
+  // Minimal Live Wedding Countdown (Kondangeri IST: UTC+05:30)
+  const countdownDaysEl = document.getElementById('cd-days');
+  const countdownHoursEl = document.getElementById('cd-hours');
+  const countdownMinutesEl = document.getElementById('cd-minutes');
+  const countdownSecondsEl = document.getElementById('cd-seconds');
+  const countdownEyebrowEl = document.getElementById('countdown-eyebrow');
+  const countdownHeadingEl = document.getElementById('countdown-heading');
+  const countdownSubtextEl = document.getElementById('countdown-subtext');
+
+  function setCountdownDigit(el, nextValue) {
+    if (!el) return;
+    const formatted = String(nextValue).padStart(2, '0');
+    if (el.textContent === formatted) return;
+    const hadPrevious = el.textContent !== '--';
+    el.textContent = formatted;
+    if (hadPrevious) {
+      el.classList.remove('is-ticking');
+      void el.offsetWidth;
+      el.classList.add('is-ticking');
+    }
+  }
+
+  function getCountdownParts(nowMs = Date.now()) {
+    const diffMs = WEDDING_TARGET_MS - nowMs;
+    if (diffMs <= 0) {
+      return {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        isWeddingDay: nowMs <= WEDDING_DAY_END_MS,
+        hasPassed: nowMs > WEDDING_DAY_END_MS,
+      };
+    }
+
+    const totalSeconds = Math.floor(diffMs / 1000);
+    return {
+      days: Math.floor(totalSeconds / 86400),
+      hours: Math.floor((totalSeconds % 86400) / 3600),
+      minutes: Math.floor((totalSeconds % 3600) / 60),
+      seconds: totalSeconds % 60,
+      isWeddingDay: false,
+      hasPassed: false,
+    };
+  }
+
+  function stopCountdown() {
+    if (state.countdownTimer) {
+      window.clearInterval(state.countdownTimer);
+      state.countdownTimer = null;
+    }
+  }
+
+  function updateCountdown() {
+    const parts = getCountdownParts();
+    setCountdownDigit(countdownDaysEl, parts.days);
+    setCountdownDigit(countdownHoursEl, parts.hours);
+    setCountdownDigit(countdownMinutesEl, parts.minutes);
+    setCountdownDigit(countdownSecondsEl, parts.seconds);
+
+    if (parts.isWeddingDay) {
+      const eyebrowText = countdownEyebrowEl?.querySelector('span');
+      if (eyebrowText) eyebrowText.textContent = 'TODAY IS THE DAY';
+      if (countdownHeadingEl) countdownHeadingEl.textContent = 'Nikah Mubarak';
+      if (countdownSubtextEl) {
+        countdownSubtextEl.textContent = 'Celebrating today in Kondangeri, Kodagu';
+      }
+    } else if (parts.hasPassed) {
+      const eyebrowText = countdownEyebrowEl?.querySelector('span');
+      if (eyebrowText) eyebrowText.textContent = 'BARAKALLAHU LAKUMA';
+      if (countdownHeadingEl) countdownHeadingEl.textContent = 'Alhamdulillah, United in Nikah';
+      if (countdownSubtextEl) {
+        countdownSubtextEl.textContent = 'Married on Monday, 18 January 2027 · Kondangeri';
+      }
+      stopCountdown();
+    }
+  }
+
+  function startCountdown() {
+    stopCountdown();
+    updateCountdown();
+    if (Date.now() <= WEDDING_DAY_END_MS) {
+      state.countdownTimer = window.setInterval(updateCountdown, 1000);
+    }
+  }
   let scrollObserver = null;
 
   function getRevealElements() {
@@ -691,6 +781,7 @@
 
   function initFreshPage({ replayFade = true } = {}) {
     resetPageToFreshState();
+    startCountdown();
     syncMapScale();
     syncResponsivePlaceholders();
     ensureFreshTopScroll();
@@ -713,6 +804,7 @@
   });
 
   window.addEventListener('pagehide', () => {
+    stopCountdown();
     resetFormFields();
     const root = document.documentElement;
     root.classList.add('site-anim-enabled', 'is-pre-enter');

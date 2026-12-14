@@ -212,7 +212,7 @@ textarea {
   position: relative;
   overflow: hidden;
   width: 100%;
-  padding: 64px 32px 0;
+  padding: 56px 32px 24px;
 }
 
 .hero-grid {
@@ -220,7 +220,7 @@ textarea {
   z-index: 1;
   max-width: 960px;
   margin: 0 auto;
-  min-height: 676px;
+  min-height: 620px;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 32px;
@@ -616,6 +616,133 @@ textarea {
   color: var(--forest);
 }
 
+/* Minimal Wedding Countdown */
+.countdown-section {
+  width: 100%;
+  padding: 12px 32px 56px;
+  background-color: var(--bg-cream);
+}
+
+.countdown-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.countdown-card {
+  background-color: var(--bg-sand);
+  border: 1px solid var(--border-sage);
+  border-radius: 12px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.countdown-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.countdown-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-star {
+  flex-shrink: 0;
+  transform-origin: center;
+  animation: starTwinkle 4.2s ease-in-out infinite;
+}
+
+.countdown-heading {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+
+.countdown-subtext {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.2px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(76px, 92px));
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.countdown-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 16px;
+}
+
+.countdown-unit:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 14%;
+  height: 72%;
+  width: 1px;
+  background-color: var(--border-sage);
+}
+
+.countdown-value {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+  display: inline-block;
+}
+
+.countdown-value--accent {
+  color: var(--bronze-text);
+}
+
+.countdown-value.is-ticking {
+  animation: countdownTick 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.countdown-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@keyframes countdownTick {
+  0% {
+    opacity: 0.68;
+    transform: translate3d(0, -3px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* Schedule Section */
 .schedule-section {
   background-color: var(--bg-sand);
@@ -625,7 +752,7 @@ textarea {
 }
 
 .schedule-container {
-  padding: 128px 32px 64px;
+  padding: 72px 32px 64px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -1539,7 +1666,23 @@ textarea {
   }
 
   .schedule-container {
-    padding-top: 88px;
+    padding-top: 64px;
+  }
+
+  .countdown-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .countdown-eyebrow {
+    justify-content: center;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .map-workspace {
@@ -1777,6 +1920,51 @@ textarea {
   .hero-actions .btn-primary,
   .hero-actions .btn-secondary {
     width: 100%;
+  }
+
+  /* Mobile Countdown */
+  .countdown-section {
+    padding: 0 24px 32px;
+  }
+
+  .countdown-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 16px;
+    padding: 20px 12px;
+  }
+
+  .countdown-eyebrow {
+    justify-content: center;
+  }
+
+  .countdown-heading {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .countdown-subtext {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .countdown-unit {
+    padding: 2px 4px;
+  }
+
+  .countdown-value {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .countdown-label {
+    font-size: 10px;
+    letter-spacing: 0.8px;
   }
 
   /* Mobile Schedule */
@@ -2679,6 +2867,8 @@ textarea {
   .arch-figure::before,
   .arch-image,
   .arch-image-frame::after,
+  .countdown-star,
+  .countdown-value.is-ticking,
   .petal-mote {
     animation: none !important;
   }
